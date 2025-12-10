@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Aya</title>
+  <style>
+    /* Animated gradient background */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden; /* Keep overlay clean. To allow scrolling, change to: overflow-y: auto; */
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 800% 800%;
+      animation: gradientShift 20s ease infinite;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Title with red letters and black border */
+    h1 {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 3em;
+      color: red;
+      -webkit-text-stroke: 2px black;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      line-height: 1.2;
+    }
+
+    /* Heart button */
+    .heart-button {
+      background-color: red;
+      color: white;
+      font-size: 2em;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+    }
+    .heart-button:hover { transform: scale(1.1); }
+
+    /* Click message */
+    #message {
+      display: none;
+      margin-top: 16px;
+      font-size: 1.5em;
+      color: white;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    /* Floating balloons/hearts/images */
+    .floating {
+      position: absolute;
+      bottom: -120px;
+      animation: floatUp 12s linear infinite;
+      opacity: 0.95;
+      will-change: transform, opacity;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* Image styles */
+    .pretty-img {
+      border: 6px solid rgba(255,255,255,0.95);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+      border-radius: 18px;
+    }
+    .round-img {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .glow:hover {
+      box-shadow: 0 0 26px rgba(255,255,255,0.85);
+      transform: scale(1.05);
+      transition: 0.25s ease;
+    }
+
+    /* Audio player */
+    .audio-bar {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      z-index: 999;
+      width: min(320px, 60vw);
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,0.35));
+    }
+
+    /* Show video button */
+    .show-video-btn {
+      margin-top: 14px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ff2e63;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+    .show-video-btn:hover { filter: brightness(1.05); }
+
+    /* Centered modal overlay for video */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none; /* toggled via JS */
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(2px);
+    }
+    .overlay-content {
+      position: relative;
+      max-width: min(800px, 92vw);
+      width: 92vw;
+      padding: 8px;
+      border: 6px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      background: rgba(255,255,255,0.08);
+    }
+    .overlay video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .close-btn {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      background: #ffffff;
+      color: #111;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+    .close-btn:hover { filter: brightness(0.95); }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; }
+      .heart-button { font-size: 1.5em; padding: 15px 30px; }
+      #message { font-size: 1.2em; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉🎈🎂 Happy Birthday Aya 🎂🎈🎉</h1>
+
+  <!-- Heart button -->
+  <button class="heart-button" onclick="showMessage()">I ❤️ YOU Aya</button>
+  <div id="message">I love you so much Aya ❤️</div>
+
+  <!-- Floating emojis -->
+  <div class="floating" style="left:8%;  animation-delay:0s;">🎈</div>
+  <div class="floating" style="left:22%; animation-delay:2s;">❤️</div>
+  <div class="floating" style="left:36%; animation-delay:4s;">🎈</div>
+  <div class="floating" style="left:50%; animation-delay:6s;">💖</div>
+  <div class="floating" style="left:64%; animation-delay:8s;">🎂</div>
+  <div class="floating" style="left:78%; animation-delay:10s;">🎉</div>
+  <div class="floating" style="left:92%; animation-delay:12s;">🎈</div>
+
+  <!-- Floating images -->
+  <img src="aya.jpg"  alt="Aya"  class="floating pretty-img glow" style="left:18%; animation-delay:1.5s; width:160px;">
+  <img src="aya1.jpg" alt="Aya1" class="floating round-img glow" style="left:38%; animation-delay:3.5s; width:140px; height:140px;">
+  <img src="aya2.jpg" alt="Aya2" class="floating pretty-img glow" style="left:58%; animation-delay:5.5s; width:150px;">
+  <img src="aya3.jpg" alt="Aya3" class="floating round-img glow" style="left:78%; animation-delay:7.5s; width:130px; height:130px;">
+
+  <!-- Music -->
+  <audio class="audio-bar" autoplay loop controls>
+    <source src="birthday-song.mp3" type="audio/mpeg" />
+    Your browser does not support audio playback.
+  </audio>
+
+  <!-- Button to show centered video -->
+  <button class="show-video-btn" onclick="openVideo()">Show Birthday Video 🎬</button>
+
+  <!-- Centered video overlay -->
+  <div id="videoOverlay" class="overlay" aria-hidden="true">
+    <div class="overlay-content">
+      <button class="close-btn" onclick="closeVideo()" aria-label="Close">✕</button>
+      <video id="ayaVideo" controls>
+        <source src="aya4.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      const msg = document.getElementById("message");
+      msg.style.display = "block";
+      msg.animate(
+        [
+          { transform: "translateY(10px)", opacity: 0 },
+          { transform: "translateY(0)", opacity: 1 }
+        ],
+        { duration: 400, easing: "ease-out" }
+      );
+    }
+
+    function openVideo() {
+      const overlay = document.getElementById("videoOverlay");
+      const video = document.getElementById("ayaVideo");
+      overlay.style.display = "flex";
+      overlay.setAttribute("aria-hidden", "false");
+      overlay.animate(
+        [
+          { opacity: 0 },
+          { opacity: 1 }
+        ],
+        { duration: 200, easing: "ease-out" }
+      );
+      // Attempt autoplay once user clicked the button (gesture friendly)
+      video.play().catch(() => {});
+    }
+
+    function closeVideo() {
+      const overlay = document.getElementById("videoOverlay");
+      const video = document.getElementById("ayaVideo");
+      overlay.style.display = "none";
+      overlay.setAttribute("aria-hidden", "true");
+      video.pause();
+    }
+  </script>
+</body>
+</html>
